@@ -22,9 +22,9 @@ concurrency:
 env:
   # Build configuration
   WORKING_DIRECTORY: "dlib"
-  BUILD_COMMIT: "v20.0.1"
-  DLIB_BIN_VERSION: "20.0.1.post1"
-  CIBUILDWHEEL_VERSION: "4.2.1"
+  BUILD_COMMIT: "v20.1"
+  DLIB_BIN_VERSION: "20.1"
+  CIBUILDWHEEL_VERSION: "4.3.5"
 
   # Python requirements
   CIBW_PROJECT_REQUIRES_PYTHON: ">=3.10"
@@ -85,8 +85,8 @@ jobs:
           # Disable GUI support
           sed -i'' -e "s/_cmake_extra_options = \[\]/_cmake_extra_options = \['-DDLIB_NO_GUI_SUPPORT=ON'\]/" setup.py
 
-          # Add CMake build requirement
-          sed -i'' -e "s/requires = \[\"setuptools\", \"wheel\"\]/requires = \[\"setuptools\", \"wheel\", \"cmake>=3.31.0\"\]/" pyproject.toml
+          # Pin minimum CMake build requirement
+          sed -i'' -e "s/\"cmake\"\]/\"cmake>=3.31.0\"\]/" pyproject.toml
 
       # ccache shares compiled objects between Python versions and between runs.
       # Not used on Windows: setup.py uses the Visual Studio generator, which ignores compiler launchers.
@@ -106,7 +106,7 @@ jobs:
 
       # Note: version must match CIBUILDWHEEL_VERSION env var
       - name: Build wheels
-        uses: pypa/cibuildwheel@v4.2.1
+        uses: pypa/cibuildwheel@v4.3.5
         with:
           package-dir: ${{ env.WORKING_DIRECTORY }}
         env:
