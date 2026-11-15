@@ -48,7 +48,7 @@ jobs:
           - { platform: "musllinux_aarch64", os: "ubuntu-24.04-arm" }
 
           # macOS arm64
-          - { platform: "macosx_arm64", os: "macos-14" }
+          - { platform: "macosx_arm64", os: "macos-15" }
 
           # Windows AMD64
           - { platform: "win_amd64", os: "windows-latest" }
